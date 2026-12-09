@@ -29,6 +29,9 @@ nav a.on,nav a:hover{background:var(--red);color:var(--onred)}
 main{max-width:1000px;margin:auto;padding:26px 18px 50px}
 .page{display:none}.page.show{display:block}
 .hero{position:relative;display:flex;align-items:flex-end;justify-content:center;text-align:center;min-height:clamp(380px,72vh,600px);border-radius:28px;overflow:hidden;border:2px solid var(--line);background:linear-gradient(#cfe3ee 0,#f1e4cd 52%,#8fae7f 52%,#5f7a5a 100%);background-size:cover;background-position:center;background-repeat:no-repeat}
+.hero .photo{display:none}
+.hero.has-image .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+@media(max-width:700px){.hero.has-image{display:block;min-height:0;background:#3a2a22}.hero.has-image::before{display:none}.hero.has-image .photo{position:static;width:100%;height:auto;object-fit:contain}}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,20,15,.82) 0,rgba(30,20,15,.35) 55%,rgba(30,20,15,.05) 100%)}
 .hero .in{position:relative;padding:36px 22px 38px;max-width:680px;color:#fff}
 .hero h1{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)}
@@ -37,7 +40,7 @@ main{max-width:1000px;margin:auto;padding:26px 18px 50px}
 .hero .btn.alt:hover{background:#fff;color:var(--red)}
 .emoji{font-size:2.4rem}
 .banner{min-height:clamp(300px,60vh,520px);border-radius:28px;border:2px solid var(--line);margin-bottom:28px;background:linear-gradient(#cfe3ee 0,#f1e4cd 52%,#8fae7f 52%,#5f7a5a 100%);background-size:100% 100%,cover;background-position:center;background-repeat:no-repeat}
-.banner.has-image{min-height:0}
+.banner.has-image{width:100%;max-width:520px;min-height:0;margin-left:auto;margin-right:auto}
 .btn{display:inline-block;background:var(--red);color:var(--onred);border:0;border-radius:99px;padding:12px 26px;font:800 1rem Nunito,sans-serif;text-decoration:none;cursor:pointer;margin:4px}
 .btn.alt{background:transparent;color:var(--red);border:2px solid var(--red)}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:24px}
@@ -177,7 +180,14 @@ const PASTURE = "linear-gradient(#cfe3ee 0,#f1e4cd 52%,#8fae7f 52%,#5f7a5a 100%)
 [["hero",HERO_IMAGE],["aboutpic",ABOUT_IMAGE]].forEach(([id,img]) => {
   if(!img) return;
   const el = document.getElementById(id);
-  if(id === "aboutpic"){
+  if(id === "hero"){
+    const photo = document.createElement("img");
+    photo.className = "photo";
+    photo.alt = "";
+    photo.src = img;
+    el.prepend(photo);
+    el.classList.add("has-image");
+  } else if(id === "aboutpic"){
     const photo = new Image();
     photo.onload = () => {
       el.style.aspectRatio = `${photo.naturalWidth} / ${photo.naturalHeight}`;
@@ -185,8 +195,6 @@ const PASTURE = "linear-gradient(#cfe3ee 0,#f1e4cd 52%,#8fae7f 52%,#5f7a5a 100%)
       el.classList.add("has-image");
     };
     photo.src = img;
-  } else {
-    el.style.backgroundImage = `url("${img}"), ${PASTURE}`;
   }
 });
 document.getElementById("yr").textContent = new Date().getFullYear();
