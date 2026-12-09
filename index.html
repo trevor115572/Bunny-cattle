@@ -20,8 +20,9 @@ h1{font-size:clamp(2rem,7vw,3.2rem)}h2{font-size:clamp(1.6rem,5vw,2.2rem)}h3{fon
 a{color:var(--red)}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:3px solid var(--red)}
 .bar{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
-.logo{display:inline-flex;align-items:center;gap:8px;font:700 1.2rem Fraunces,Georgia,serif;color:var(--red);text-decoration:none}
-.logo img{display:none;width:36px;height:36px;object-fit:contain;flex:0 0 36px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 1.2rem Fraunces,Georgia,serif;color:var(--red);text-decoration:none}
+.logo img{display:none;height:64px;width:auto;max-width:160px;object-fit:contain;flex:none}
+@media(max-width:700px){.logo img{height:48px;max-width:120px}}
 .logo img.loaded{display:block}
 nav{display:flex;gap:4px}
 nav a{padding:8px 13px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.95rem}
