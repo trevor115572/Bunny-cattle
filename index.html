@@ -28,10 +28,15 @@ nav a.on,nav a:hover{background:var(--red);color:var(--onred)}
 @media(max-width:700px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);flex-direction:column;padding:10px 18px 16px;border-bottom:3px solid var(--red)}nav.open{display:flex}nav a{padding:12px 14px}}
 main{max-width:1000px;margin:auto;padding:26px 18px 50px}
 .page{display:none}.page.show{display:block}
-.hero{border-radius:28px;padding:44px 26px;text-align:center;border:2px solid var(--line);
-background:radial-gradient(circle at 12% 20%,var(--tan) 0 38px,transparent 39px),radial-gradient(circle at 90% 78%,var(--tan) 0 54px,transparent 55px),radial-gradient(circle at 80% 12%,var(--tan) 0 24px,transparent 25px),var(--card)}
-.hero p{max-width:540px;margin:0 auto 22px;color:var(--muted);font-size:1.1rem}
-.emoji{font-size:3rem}
+.hero{position:relative;display:flex;align-items:flex-end;justify-content:center;text-align:center;min-height:clamp(380px,72vh,600px);border-radius:28px;overflow:hidden;border:2px solid var(--line);background:linear-gradient(#cfe3ee 0,#f1e4cd 52%,#8fae7f 52%,#5f7a5a 100%);background-size:cover;background-position:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,20,15,.82) 0,rgba(30,20,15,.35) 55%,rgba(30,20,15,.05) 100%)}
+.hero .in{position:relative;padding:36px 22px 38px;max-width:680px;color:#fff}
+.hero h1{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero p{margin:0 auto 20px;color:rgba(255,255,255,.92);font-size:1.1rem}
+.hero .btn.alt{color:#fff;border-color:#fff}
+.hero .btn.alt:hover{background:#fff;color:var(--red)}
+.emoji{font-size:2.4rem}
+.banner{min-height:clamp(300px,60vh,520px);border-radius:28px;border:2px solid var(--line);margin-bottom:28px;background:linear-gradient(#cfe3ee 0,#f1e4cd 52%,#8fae7f 52%,#5f7a5a 100%);background-size:cover;background-position:center}
 .btn{display:inline-block;background:var(--red);color:var(--onred);border:0;border-radius:99px;padding:12px 26px;font:800 1rem Nunito,sans-serif;text-decoration:none;cursor:pointer;margin:4px}
 .btn.alt{background:transparent;color:var(--red);border:2px solid var(--red)}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:24px}
@@ -63,12 +68,12 @@ footer{text-align:center;color:var(--muted);padding:26px 18px 40px;border-top:2p
 <main>
 
 <section class="page" id="p-home">
-<div class="hero">
+<div class="hero" id="hero"><div class="in">
 <div class="emoji">🐮🌾</div>
 <h1>Quality cattle, raised with heart.</h1>
 <p>A family-run ranch raising healthy, gentle, hard-working cattle for producers who care about the long haul.</p>
 <a class="btn" href="#bulls">Meet our bulls</a><a class="btn alt" href="#contact">Get in touch</a>
-</div>
+</div></div>
 <div class="grid">
 <div class="card"><div class="ic">🌱</div><h3>Raised right</h3><p class="muted">Open pasture, clean water and good feed, because good cattle start with good care.</p></div>
 <div class="card"><div class="ic">🐂</div><h3>Proven genetics</h3><p class="muted">Bulls selected for calving ease, growth and temperament.</p></div>
@@ -77,6 +82,7 @@ footer{text-align:center;color:var(--muted);padding:26px 18px 40px;border-top:2p
 </section>
 
 <section class="page" id="p-about">
+<div class="banner" id="aboutpic" role="img" aria-label="Photo of the ranch"></div>
 <h2>About Us</h2>
 <div class="card">
 <p>Welcome to Bunny's Cattle! We’re a family ranch with deep roots and a simple goal: raise cattle we’re proud to put our name on.</p>
@@ -131,6 +137,8 @@ footer{text-align:center;color:var(--muted);padding:26px 18px 40px;border-top:2p
 <script>
 /* ============ EDIT THIS SECTION TO UPDATE THE SITE ============ */
 const BUSINESS_EMAIL = "info@example.com";   // where contact messages go
+const HERO_IMAGE = "images/cows.jpg";   // big photo at the top of the home page ("" for the cartoon pasture)
+const ABOUT_IMAGE = "images/us.jpg";   // big photo at the top of the About Us page ("" for the cartoon pasture)
 const UPLOAD_ENDPOINT = "";   // form-service link that emails uploaded forms (set when the site is on its own domain)
 
 /* BULLS: one block per bull. To ADD a bull, copy a block. To REMOVE one, delete its block.
@@ -164,6 +172,8 @@ document.getElementById("forms").innerHTML = FORMS.map(f => `
  <div class="card form-item"><div><h3 style="margin:0">📄 ${esc(f.title)}</h3><span class="muted">${esc(f.desc)}</span></div>
  <a class="btn" href="${esc(f.file)}" download>Download</a></div>`).join("");
 
+const PASTURE = "linear-gradient(#cfe3ee 0,#f1e4cd 52%,#8fae7f 52%,#5f7a5a 100%)";
+[["hero",HERO_IMAGE],["aboutpic",ABOUT_IMAGE]].forEach(([id,img]) => { if(img) document.getElementById(id).style.backgroundImage = `url("${img}"), ${PASTURE}`; });
 document.getElementById("yr").textContent = new Date().getFullYear();
 const pages = ["home","about","bulls","forms","contact"], nav = document.getElementById("nav");
 function route(){
