@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prairie Rose Cattle Co.</title>
+<meta name="claude:search" content="Website for a family cattle ranch with a home page, about page, a bulls gallery, a contact form and a downloadable forms section. Warm barn-red and cream look with cow-spot accents. Similar to a ranch or livestock breeder site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--ink:#3a2a22;--muted:#7a675c;--red:#a8432f;--green:#5f7a5a;--tan:#f1e4cd;--line:#eadfce;--onred:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1815;--card:#2a211d;--ink:#f3e8dc;--muted:#c1ae9f;--red:#c4614b;--green:#9bb895;--tan:#3a2d26;--line:#41342c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1815;--card:#2a211d;--ink:#f3e8dc;--muted:#c1ae9f;--red:#c4614b;--green:#9bb895;--tan:#3a2d26;--line:#41342c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,7vw,3.2rem)}h2{font-size:clamp(1.6rem,5vw,2.2rem)}h3{font-size:1.25rem}
+a{color:var(--red)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:3px solid var(--red)}
+.bar{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.logo{font:700 1.2rem Fraunces,Georgia,serif;color:var(--red);text-decoration:none}
+nav{display:flex;gap:4px}
+nav a{padding:8px 13px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.95rem}
+nav a.on,nav a:hover{background:var(--red);color:var(--onred)}
+#menu{display:none;background:none;border:2px solid var(--red);color:var(--red);border-radius:12px;font-size:1.3rem;padding:4px 11px;cursor:pointer}
+@media(max-width:700px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);flex-direction:column;padding:10px 18px 16px;border-bottom:3px solid var(--red)}nav.open{display:flex}nav a{padding:12px 14px}}
+main{max-width:1000px;margin:auto;padding:26px 18px 50px}
+.page{display:none}.page.show{display:block}
+.hero{border-radius:28px;padding:44px 26px;text-align:center;border:2px solid var(--line);
+background:radial-gradient(circle at 12% 20%,var(--tan) 0 38px,transparent 39px),radial-gradient(circle at 90% 78%,var(--tan) 0 54px,transparent 55px),radial-gradient(circle at 80% 12%,var(--tan) 0 24px,transparent 25px),var(--card)}
+.hero p{max-width:540px;margin:0 auto 22px;color:var(--muted);font-size:1.1rem}
+.emoji{font-size:3rem}
+.btn{display:inline-block;background:var(--red);color:var(--onred);border:0;border-radius:99px;padding:12px 26px;font:800 1rem Nunito,sans-serif;text-decoration:none;cursor:pointer;margin:4px}
+.btn.alt{background:transparent;color:var(--red);border:2px solid var(--red)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:24px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.card .ic{font-size:2rem}
+.bull{padding:0;overflow:hidden}
+.bull .ph{aspect-ratio:4/3;background:var(--tan);display:flex;align-items:center;justify-content:center;font-size:4rem}
+.bull img{width:100%;height:100%;object-fit:cover;display:block}
+.bull .tx{padding:16px 18px 20px}
+.tag{display:inline-block;background:var(--tan);border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:800;margin:0 6px 6px 0}
+.muted{color:var(--muted)}
+label{display:block;font-weight:800;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--green);border-color:var(--green)}
+.row{display:grid;gap:0 16px;grid-template-columns:1fr 1fr}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+#status{margin-top:16px;font-weight:600}
+.form-item{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.form-item div{flex:1 1 220px}
+footer{text-align:center;color:var(--muted);padding:26px 18px 40px;border-top:2px dashed var(--line);font-size:.95rem}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home">🐄 Prairie Rose Cattle Co.</a>
+<button id="menu" aria-label="Menu">☰</button>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About Us</a><a href="#bulls">Our Bulls</a><a href="#forms">Forms</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<section class="page" id="p-home">
+<div class="hero">
+<div class="emoji">🐮🌾</div>
+<h1>Quality cattle, raised with heart.</h1>
+<p>A family-run ranch raising healthy, gentle, hard-working cattle for producers who care about the long haul.</p>
+<a class="btn" href="#bulls">Meet our bulls</a><a class="btn alt" href="#contact">Get in touch</a>
+</div>
+<div class="grid">
+<div class="card"><div class="ic">🌱</div><h3>Raised right</h3><p class="muted">Open pasture, clean water and good feed, because good cattle start with good care.</p></div>
+<div class="card"><div class="ic">🐂</div><h3>Proven genetics</h3><p class="muted">Bulls selected for calving ease, growth and temperament.</p></div>
+<div class="card"><div class="ic">🤝</div><h3>Honest dealing</h3><p class="muted">Straight answers, fair prices and support long after the sale.</p></div>
+</div>
+</section>
+
+<section class="page" id="p-about">
+<h2>About Us</h2>
+<div class="card">
+<p>Welcome to Prairie Rose Cattle Co.! We’re a family ranch with deep roots and a simple goal: raise cattle we’re proud to put our name on.</p>
+<p>Tell your story here: how the ranch started, how many generations have worked the land, and what makes your herd special.</p>
+<p class="muted">✏️ Replace this text with your own. Add a photo of the family or the ranch if you like.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>📍 Where to find us</h3><p class="muted">Your ranch address or nearest town</p></div>
+<div class="card"><h3>🕗 Visiting hours</h3><p class="muted">Visits by appointment. Give us a call or send a note!</p></div>
+</div>
+</section>
+
+<section class="page" id="p-bulls">
+<h2>Our Bulls</h2>
+<p class="muted">Handsome fellows, every one. Contact us to ask about availability.</p>
+<div class="grid" id="bulls"></div>
+</section>
+
+<section class="page" id="p-forms">
+<h2>Forms &amp; Paperwork</h2>
+<p class="muted">Download, fill out and send back to us. Questions? We’re happy to help.</p>
+<div id="forms" class="grid" style="grid-template-columns:1fr"></div>
+<h2 style="margin-top:34px">Send Us Your Completed Form</h2>
+<div class="card">
+<div class="row"><div><label for="un">Your name</label><input id="un" autocomplete="name"></div>
+<div><label for="ue">Your email</label><input id="ue" type="email" autocomplete="email"></div></div>
+<label for="uf">Completed form (PDF, Word or photo, up to 10 MB)</label>
+<input id="uf" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic">
+<button class="btn" id="up" style="margin:18px 0 0">Send form 📤</button>
+<div id="ustatus" role="status" style="margin-top:16px;font-weight:600"></div>
+</div>
+</section>
+
+<section class="page" id="p-contact">
+<h2>Contact Us</h2>
+<div class="card">
+<form id="cf" onsubmit="return false">
+<div class="row"><div><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+<div><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel"></div></div>
+<label for="e">Email</label><input id="e" type="email" required autocomplete="email">
+<label for="s">What can we help with?</label>
+<select id="s"><option>Bull inquiry</option><option>Cattle for sale</option><option>Visit the ranch</option><option>Forms &amp; paperwork</option><option>Something else</option></select>
+<label for="m">Message</label><textarea id="m" rows="5" required></textarea>
+<button class="btn" id="send" style="margin:18px 0 0">Send message 🐄</button>
+<div id="status" role="status"></div>
+</form>
+</div>
+</section>
+</main>
+<footer>🐄 Made with care on the ranch<br>© <span id="yr">2026</span> Prairie Rose Cattle Co. All rights reserved.</footer>
+
+<script>
+/* ============ EDIT THIS SECTION TO UPDATE THE SITE ============ */
+const BUSINESS_EMAIL = "info@example.com";   // where contact messages go
+const UPLOAD_ENDPOINT = "";   // form-service link that emails uploaded forms (set when the site is on its own domain)
+
+/* BULLS: one block per bull. To ADD a bull, copy a block. To REMOVE one, delete its block.
+   photo: a picture link or file path (leave "" to show a cute placeholder). */
+const BULLS = [
+  { name:"Big Duke",  photo:"", tags:["Angus","Age 3"],      note:"Calm, thick and sired by a champion. Great calving ease." },
+  { name:"Copper",    photo:"", tags:["Hereford","Age 2"],   note:"Gentle temperament with strong growth numbers." },
+  { name:"Maverick",  photo:"", tags:["Charolais","Age 4"],  note:"Proven sire with outstanding weaning weights." }
+];
+
+/* FORMS: title, short description, and the file to download (e.g. "forms/bill-of-sale.pdf"). */
+const FORMS = [
+  { title:"Bull Purchase Agreement", desc:"Fill out before buying a bull.",     file:"forms/purchase-agreement.pdf" },
+  { title:"Visit Request Form",      desc:"Let us know when you’d like to visit.", file:"forms/visit-request.pdf" },
+  { title:"Bill of Sale",            desc:"Sample bill of sale for your records.",  file:"forms/bill-of-sale.pdf" }
+];
+/* ================================================================ */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.getElementById("bulls").innerHTML = BULLS.map(b => `
+ <div class="card bull">
+  <div class="ph">${b.photo ? `<img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy">` : "🐂"}</div>
+  <div class="tx"><h3>${esc(b.name)}</h3>${(b.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}
+  <p class="muted" style="margin:6px 0 0">${esc(b.note||"")}</p></div>
+ </div>`).join("");
+
+document.getElementById("forms").innerHTML = FORMS.map(f => `
+ <div class="card form-item"><div><h3 style="margin:0">📄 ${esc(f.title)}</h3><span class="muted">${esc(f.desc)}</span></div>
+ <a class="btn" href="${esc(f.file)}" download>Download</a></div>`).join("");
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+const pages = ["home","about","bulls","forms","contact"], nav = document.getElementById("nav");
+function route(){
+  const h = (location.hash||"#home").slice(1), id = pages.includes(h) ? h : "home";
+  pages.forEach(p => document.getElementById("p-"+p).classList.toggle("show", p===id));
+  nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.getAttribute("href")==="#"+id));
+  nav.classList.remove("open"); window.scrollTo(0,0);
+}
+addEventListener("hashchange", route); route();
+document.getElementById("menu").onclick = () => nav.classList.toggle("open");
+
+document.getElementById("send").onclick = () => {
+  const f = document.getElementById("cf"), st = document.getElementById("status");
+  if(!f.reportValidity()) return;
+  const v = id => document.getElementById(id).value.trim();
+  const body = `Name: ${v("n")}\nPhone: ${v("p")||"(not given)"}\nEmail: ${v("e")}\nTopic: ${v("s")}\n\n${v("m")}`;
+  const url = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent("Website inquiry: "+v("s"))}&body=${encodeURIComponent(body)}`;
+  st.innerHTML = `Thank you! Your email app should open with your message ready to send. If it doesn’t, <a href="${url}">tap here</a>.`;
+  location.href = url;
+};
+
+document.getElementById("up").onclick = async () => {
+  const st = document.getElementById("ustatus"), v = id => document.getElementById(id).value.trim();
+  const file = document.getElementById("uf").files[0], name = v("un"), em = v("ue");
+  if(!file || !name || !em){ st.textContent = "Please add your name, your email and choose your completed form."; return; }
+  if(file.size > 10*1024*1024){ st.textContent = "That file is over 10 MB. Please send a smaller one."; return; }
+  if(UPLOAD_ENDPOINT){
+    st.textContent = "Sending…";
+    try{
+      const fd = new FormData();
+      fd.append("name",name); fd.append("email",em); fd.append("_subject","Completed form from "+name); fd.append("attachment",file);
+      const r = await fetch(UPLOAD_ENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}});
+      if(!r.ok) throw new Error("bad");
+      st.textContent = "Thank you! Your form was sent to the ranch. 🐄";
+    }catch(e){ st.textContent = "Sorry, that didn’t go through. Please try again or email us directly."; }
+  } else {
+    const url = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent("Completed form from "+name)}&body=${encodeURIComponent("Name: "+name+"\nEmail: "+em+"\n\nMy completed form is attached: "+file.name)}`;
+    st.innerHTML = `Your email app should open. Please attach <b>${esc(file.name)}</b> before you hit send. <a href="${url}">Tap here</a> if it doesn’t open.`;
+    location.href = url;
+  }
+};
+</script>
+</body>
+</html>
