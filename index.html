@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bunny's Cattle</title>
+<title>Three pine cattle</title>
 <meta name="claude:search" content="Website for a family cattle ranch with a home page, about page, a bulls gallery, a contact form and a downloadable forms section. Warm barn-red and cream look with cow-spot accents. Similar to a ranch or livestock breeder site.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -20,7 +20,9 @@ h1{font-size:clamp(2rem,7vw,3.2rem)}h2{font-size:clamp(1.6rem,5vw,2.2rem)}h3{fon
 a{color:var(--red)}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:3px solid var(--red)}
 .bar{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
-.logo{font:700 1.2rem Fraunces,Georgia,serif;color:var(--red);text-decoration:none}
+.logo{display:inline-flex;align-items:center;gap:8px;font:700 1.2rem Fraunces,Georgia,serif;color:var(--red);text-decoration:none}
+.logo img{display:none;width:36px;height:36px;object-fit:contain;flex:0 0 36px}
+.logo img.loaded{display:block}
 nav{display:flex;gap:4px}
 nav a{padding:8px 13px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.95rem}
 nav a.on,nav a:hover{background:var(--red);color:var(--onred)}
@@ -65,7 +67,7 @@ footer{text-align:center;color:var(--muted);padding:26px 18px 40px;border-top:2p
 </head>
 <body>
 <header><div class="bar">
-<a class="logo" href="#home">🐄 Bunny's Cattle</a>
+<a class="logo" href="#home"><img id="logo-image" alt="">Three pine cattle</a>
 <button id="menu" aria-label="Menu">☰</button>
 <nav id="nav"><a href="#home">Home</a><a href="#about">About Us</a><a href="#bulls">Our Bulls</a><a href="#forms">Forms</a><a href="#contact">Contact</a></nav>
 </div></header>
@@ -89,7 +91,7 @@ footer{text-align:center;color:var(--muted);padding:26px 18px 40px;border-top:2p
 <div class="banner" id="aboutpic" role="img" aria-label="Photo of the ranch"></div>
 <h2>About Us</h2>
 <div class="card">
-<p>Welcome to Bunny's Cattle! We’re a family ranch with deep roots and a simple goal: raise cattle we’re proud to put our name on.</p>
+<p>Welcome to Three pine cattle! We’re a family ranch with deep roots and a simple goal: raise cattle we’re proud to put our name on.</p>
 <p>I would tell your story here: how the ranch started, how many generations have worked the land, and what makes your herd special.</p>
 <p class="muted">✏️ This text would be replaced with your own. Add a photo of the family or the ranch if you like.</p>
 </div>
@@ -136,11 +138,12 @@ footer{text-align:center;color:var(--muted);padding:26px 18px 40px;border-top:2p
 </div>
 </section>
 </main>
-<footer>🐄 Made with care on the ranch<br>© <span id="yr">2026</span> Bunny's Cattle All rights reserved.</footer>
+<footer>🐄 Made with care on the ranch<br>© <span id="yr">2026</span> Three pine cattle All rights reserved.</footer>
 
 <script>
 /* ============ EDIT THIS SECTION TO UPDATE THE SITE ============ */
 const BUSINESS_EMAIL = "info@example.com";   // where contact messages go
+const LOGO_IMAGE = "images/logo.png";   // company logo file path (e.g. "images/logo.png")
 const HERO_IMAGE = "images/cows.jpg";   // big photo at the top of the home page ("" for the cartoon pasture)
 const ABOUT_IMAGE = "images/us.jpg";   // big photo at the top of the About Us page ("" for the cartoon pasture)
 const UPLOAD_ENDPOINT = "";   // form-service link that emails uploaded forms (set when the site is on its own domain)
@@ -177,6 +180,11 @@ document.getElementById("forms").innerHTML = FORMS.map(f => `
  <a class="btn" href="${esc(f.file)}" download>Download</a></div>`).join("");
 
 const PASTURE = "linear-gradient(#cfe3ee 0,#f1e4cd 52%,#8fae7f 52%,#5f7a5a 100%)";
+const logoImage = document.getElementById("logo-image");
+if(LOGO_IMAGE){
+  logoImage.onload = () => logoImage.classList.add("loaded");
+  logoImage.src = LOGO_IMAGE;
+}
 [["hero",HERO_IMAGE],["aboutpic",ABOUT_IMAGE]].forEach(([id,img]) => {
   if(!img) return;
   const el = document.getElementById(id);
